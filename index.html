@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishva Soni | Fashion Designer & Embroidery Artisan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Raleway:wght@200;300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #1a1a1a;
+  --accent: #8B5CF6;
+  --gold: #D4AF37;
+  --cream: #FFF8F0;
+  --purple: #6B46C1;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: 0.1s;
+  mix-blend-mode: difference;
+}
+
+.cursor-follower {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: 0.3s;
+  mix-blend-mode: difference;
+}
+
+/* Loading Screen */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.5s;
+}
+
+.loader-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, var(--gold), var(--purple), var(--gold));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient 3s ease infinite;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 2rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(20px);
+  transition: 0.3s;
+}
+
+nav.scrolled {
+  background: rgba(0,0,0,0.9);
+  padding: 1rem 5%;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(45deg, var(--gold), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 300;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hero Section */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-26-32-095Z-e29379fe-chat-image-1768303592075-1.jpg') center/cover;
+  filter: brightness(0.4);
+  transform: scale(1.1);
+  transition: transform 0.5s;
+}
+
+.hero:hover .hero-bg {
+  transform: scale(1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  animation: fadeInUp 1.5s ease;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #fff, var(--gold), #fff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient 5s ease infinite;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  letter-spacing: 8px;
+  font-weight: 200;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+
+.cta {
+  display: inline-block;
+  padding: 1.5rem 4rem;
+  border: 2px solid var(--gold);
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 3px;
+  font-weight: 300;
+  transition: 0.5s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  transition: 0.5s;
+  z-index: -1;
+}
+
+.cta:hover::before {
+  left: 0;
+}
+
+.cta:hover {
+  color: #000;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  padding: 10rem 5%;
+  position: relative;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  text-align: center;
+  background: linear-gradient(45deg, var(--gold), #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* About Section */
+.about {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d1b4e 100%);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.about-image:hover img {
+  transform: scale(1.05);
+}
+
+.about-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: var(--gold);
+}
+
+.about-content p {
+  font-size: 1.2rem;
+  line-height: 2;
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.8);
+  font-weight: 300;
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.skill-item {
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.05);
+  border-left: 3px solid var(--gold);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.skill-item:hover {
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateX(10px);
+}
+
+/* Vivya Section */
+.vivya {
+  background: #000;
+}
+
+.vivya-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.vivya-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  height: 500px;
+}
+
+.vivya-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+  filter: brightness(0.8);
+}
+
+.vivya-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+.vivya-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  transform: translateY(100%);
+  transition: 0.5s;
+}
+
+.vivya-card:hover .vivya-overlay {
+  transform: translateY(0);
+}
+
+.vivya-overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+/* Design Process */
+.designs {
+  background: linear-gradient(135deg, #2d1b4e 0%, #1a1a1a 100%);
+}
+
+.designs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.design-card {
+  background: rgba(255,255,255,0.03);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.5s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.design-card:hover {
+  transform: translateY(-20px);
+  box-shadow: 0 30px 60px rgba(212, 175, 55, 0.3);
+}
+
+.design-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.design-info {
+  padding: 2rem;
+}
+
+.design-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+.design-info p {
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+}
+
+/* Love & Craft */
+.love-craft {
+  background: #000;
+  padding: 15rem 5%;
+}
+
+.love-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.love-image {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(212, 175, 55, 0.3);
+}
+
+.love-image img {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+}
+
+.love-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(45deg, #FF6B9D, var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.love-content p {
+  font-size: 1.2rem;
+  line-height: 2;
+  margin-bottom: 2rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.love-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.love-tag {
+  padding: 1rem 2rem;
+  background: linear-gradient(45deg, #FF6B9D, var(--purple));
+  border-radius: 50px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+/* Contact */
+.contact {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d1b4e 100%);
+  text-align: center;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 5rem auto 0;
+}
+
+.contact-card {
+  padding: 4rem 2rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  transition: 0.5s;
+}
+
+.contact-card:hover {
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateY(-10px);
+}
+
+.contact-icon {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
+
+.contact-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+
+.contact-card p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1.1rem;
+}
+
+.contact-card a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contact-card a:hover {
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  padding: 3rem 5%;
+  text-align: center;
+  background: #000;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+footer p {
+  color: rgba(255,255,255,0.5);
+  margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 4rem; }
+  .section-title { font-size: 3rem; }
+  .about-grid, .love-grid { grid-template-columns: 1fr; }
+  .vivya-grid, .designs-grid, .contact-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<div class="loader">
+  <div class="loader-text">VISHVA SONI</div>
+</div>
+
+<nav>
+  <div class="logo">VISHVA</div>
+  <ul class="nav-links">
+    <li><a href="#home">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#vivya">VIVYA</a></li>
+    <li><a href="#designs">DESIGNS</a></li>
+    <li><a href="#love">LOVE & CRAFT</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>VISHVA SONI</h1>
+    <p class="hero-subtitle">Fashion Designer · Embroidery Artisan</p>
+    <a href="#vivya" class="cta">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="about-grid">
+    <div class="about-image">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-26-31-990Z-600be81a-chat-image-1768303591971-0.jpg" alt="Vishva Soni">
+    </div>
+    <div class="about-content">
+      <h2>The Artisan</h2>
+      <p>Creative and detail-oriented Fashion Designer with expertise in hand embroidery, traditional wear, and custom dressmaking.</p>
+      <p>I bring cultural richness into modern silhouettes, preserving traditional craft while innovating with unique styles. Every piece tells a story through intricate stitches and carefully chosen fabrics.</p>
+      <div class="skills-list">
+        <div class="skill-item">Hand Embroidery · Zardozi · Aari · Mirror Work</div>
+        <div class="skill-item">Traditional Wear Design · Lehengas · Sarees</div>
+        <div class="skill-item">Fashion Illustration & Sketching</div>
+        <div class="skill-item">Custom Dressmaking & Pattern Making</div>
+        <div class="skill-item">Surface Ornamentation & Draping</div>
+        <div class="skill-item">Fabric Selection & Color Theory</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vivya" class="vivya">
+  <h2 class="section-title">VIVYA · CRAFT FOR YOU</h2>
+  <div class="vivya-grid">
+    <div class="vivya-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-32-30-723Z-a356ce9c-chat-image-1768303950704-2.jpg" alt="Vivya Embroidered Bags">
+      <div class="vivya-overlay">
+        <h3>Hand-Embroidered Bags</h3>
+        <p>Colorful patchwork with intricate traditional embroidery</p>
+      </div>
+    </div>
+    <div class="vivya-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-26-32-198Z-06c999b9-chat-image-1768303592179-2.jpg" alt="Vishva in Red">
+      <div class="vivya-overlay">
+        <h3>Traditional Elegance</h3>
+        <p>Handcrafted with love and precision</p>
+      </div>
+    </div>
+    <div class="vivya-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-26-32-095Z-e29379fe-chat-image-1768303592075-1.jpg" alt="Designer Portrait">
+      <div class="vivya-overlay">
+        <h3>The Creator</h3>
+        <p>Where passion meets craftsmanship</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="designs" class="designs">
+  <h2 class="section-title">DESIGN PROCESS</h2>
+  <div class="designs-grid">
+    <div class="design-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-28-00-672Z-e59b1b8e-chat-image-1768303680652-0.jpg" alt="Spring Summer 26">
+      <div class="design-info">
+        <h3>Spring Summer '26</h3>
+        <p>Handloom & Indigo Dye · Desert Bloom Collection</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-28-00-799Z-56829d8d-chat-image-1768303680780-1.jpg" alt="Summer Collection">
+      <div class="design-info">
+        <h3>Summer Collection</h3>
+        <p>Block Print & Artisanal Embroidery</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-28-00-911Z-d4c2e68e-chat-image-1768303680892-2.jpg" alt="Palazzo Suit">
+      <div class="design-info">
+        <h3>Front Slit Palazzo</h3>
+        <p>Tencel Fabric · Elegant Ethnic Design</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-32-30-507Z-033879bd-chat-image-1768303950487-0.jpg" alt="Summer Ethnic">
+      <div class="design-info">
+        <h3>Summer Ethnic 2026</h3>
+        <p>Linen Cotton Blend · Breathable Comfort</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-32-30-617Z-0a7d418a-chat-image-1768303950597-1.jpg" alt="Destination Lehenga">
+      <div class="design-info">
+        <h3>Summer Lehenga 2026</h3>
+        <p>Destination Wear · Beach Wedding Collection</p>
+      </div>
+    </div>
+    <div class="design-card">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-28-01-015Z-d85596e0-chat-image-1768303680995-3.jpg" alt="Indian Summer">
+      <div class="design-info">
+        <h3>Indian Summer 2026</h3>
+        <p>Tencel Layers · Contemporary Elegance</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="love" class="love-craft">
+  <div class="love-grid">
+    <div class="love-image">
+      <img src="https://nyc3.digitaloceanspaces.com/bhindi-drive/files/3098fa76-2935-4f87-9339-e41ecb095591/2026-01-13T11-32-30-821Z-a715c750-chat-image-1768303950800-3.jpg" alt="Love & Craft">
+    </div>
+    <div class="love-content">
+      <h2>Love & Craft</h2>
+      <p>This hand-embroidered portrait represents the beautiful intersection of my two greatest passions - my craft and my love.</p>
+      <p>Every stitch, every color, every detail was carefully chosen to capture not just an image, but a feeling. The vibrant roses symbolize growth and beauty.</p>
+      <p>This piece reminds me that the best creations come from the heart, and that love and craft are forever intertwined in my journey as a designer.</p>
+      <div class="love-tags">
+        <span class="love-tag">HAND EMBROIDERY</span>
+        <span class="love-tag">PORTRAIT ART</span>
+        <span class="love-tag">ROSE MOTIFS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title">LET'S CREATE TOGETHER</h2>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3>Email</h3>
+      <p><a href="mailto:vishvasoni237@gmail.com">vishvasoni237@gmail.com</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📱</div>
+      <h3>Phone</h3>
+      <p>+91 63551 42349</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>Instagram</h3>
+      <p><a href="https://instagram.com/vivya_118" target="_blank">@vivya_118</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 VISHVA SONI · ALL RIGHTS RESERVED</p>
+  <p>FASHION DESIGNER · HAND EMBROIDERY ARTISAN · FOUNDER OF VIVYA</p>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelector('.loader').style.opacity = '0';
+    setTimeout(() => {
+      document.querySelector('.loader').style.display = 'none';
+    }, 500);
+  }, 2000);
+});
+
+// Custom Cursor
+const cursor = document.querySelector('.cursor');
+const follower = document.querySelector('.cursor-follower');
+
+document.addEventListener('mousemove', (e) => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  
+  setTimeout(() => {
+    follower.style.left = e.clientX + 'px';
+    follower.style.top = e.clientY + 'px';
+  }, 100);
+});
+
+// Navbar Scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 100) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
+
+// Parallax Effect
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const parallax = document.querySelector('.hero-bg');
+  if (parallax) {
+    parallax.style.transform = `translateY(${scrolled * 0.5}px) scale(1.1)`;
+  }
+});
+
+// Intersection Observer for Animations
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.design-card, .vivya-card, .contact-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(50px)';
+  el.style.transition = 'all 0.8s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
